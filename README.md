@@ -127,7 +127,7 @@ TrustShield is part of the DarkWave Studios ecosystem — 10+ products unified b
 - [TrustVault](https://trustvault.studio) — Military-Grade Encrypted Vault
 - [Lume Cortex](https://lume-cortex.com) — Deterministic Meta-OS
 - [Chronoverse](https://chronoverse.tlid.io) — Free Educational Gaming Platform
-- [Trust Layer](https://dwtl.io) — Proof-of-Authority Verification Ledger
+- [Trust Layer](https://trustlayer.tlid.io) — Proof-of-Authority Verification Ledger
 
 ---
 
@@ -139,6 +139,8 @@ TrustShield is part of the DarkWave Studios ecosystem — 10+ products unified b
 - 64/047,467 — Axiom
 - 64/047,496 — Lume-X
 - 64/047,536 — Synthetic Organisms
+- 64/056,378 — Meridian Wireless Energy Routing
+- 64/084,465 — DVE / LumeProof
 
 ---
 
