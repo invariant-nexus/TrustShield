@@ -1,0 +1,346 @@
+/// TrustShield Public Welcome Storefront — Pure Lume Client
+/// DarkWave Studios LLC — Copyright 2026
+///
+/// Connects directly to LumeCortex's live TrustShield 4/42 engine (https://lume-cortex.com/v1/trustshield/*).
+/// Zero simulated scores, zero fake threats, 100% real deterministic results.
+
+let API_BASE = "https://lume-cortex.com/v1/trustshield"
+let showTechDetails = false
+let lastUrlResult = null
+
+to byId(id):
+    return document.getElementById(id)
+
+to escHtml(str):
+    return String(str or "").replace(new RegExp("&", "g"), "&amp;").replace(new RegExp("<", "g"), "&lt;").replace(new RegExp(">", "g"), "&gt;").replace(new RegExp("\"", "g"), "&quot;")
+
+to openInfoModal(title, body, detail):
+    let ov = byId("ts-info-overlay")
+    if not ov:
+        return
+    let tEl = byId("ts-modal-title")
+    let bEl = byId("ts-modal-body")
+    let det = byId("ts-modal-detail")
+    if tEl:
+        set tEl.textContent to title
+    if bEl:
+        set bEl.textContent to body
+    if det:
+        if detail and String(detail).trim() != "":
+            set det.textContent to String(detail)
+            set det.hidden to false
+        else:
+            set det.hidden to true
+    set ov.hidden to false
+
+to closeInfoModal():
+    let ov = byId("ts-info-overlay")
+    if ov:
+        set ov.hidden to true
+
+to switchTab(tabName):
+    let tabs = document.querySelectorAll(".ts-tab")
+    for each t in Array.from(tabs):
+        let active = t.getAttribute("data-tab") == tabName
+        t.classList.toggle("active", active)
+        t.setAttribute("aria-selected", String(active))
+    let panels = document.querySelectorAll(".ts-panel")
+    for each p in Array.from(panels):
+        p.classList.toggle("active", p.id == "panel-" + tabName)
+
+to onToggleTech():
+    set showTechDetails to not showTechDetails
+    renderUrlScanResult(lastUrlResult)
+
+to onCopyShare():
+    let shareBtn = byId("ts-copy-share")
+    if lastUrlResult and navigator.clipboard:
+        navigator.clipboard.writeText(lastUrlResult.shareUrl)
+    if shareBtn:
+        set shareBtn.textContent to "✓ Link Copied"
+
+to onInfoBtnClick(evt):
+    let btn = evt.currentTarget
+    let i = Number(btn.getAttribute("data-check-idx"))
+    if lastUrlResult and lastUrlResult.checks:
+        let c = lastUrlResult.checks[i]
+        if c:
+            openInfoModal(c.label, c.whyItMatters or c.plain, "Measured result: " + String(c.detail or c.plain))
+
+to renderUrlScanResult(d):
+    let out = byId("ts-url-output")
+    if not out:
+        return
+    if not d or not d.ok:
+        set out.innerHTML to "<div class=\"ts-card\" style=\"border-color:var(--red);color:var(--red);\">✕ " + escHtml((d and d.error) or "Unable to scan that address.") + "</div>"
+        return
+
+    set lastUrlResult to d
+    let rowsHtml = ""
+    let idx = 0
+    for each c in (d.checks or []):
+        let icon = (if c.status == "pass" then "✓" else (if c.status == "fail" then "✕" else "⚠"))
+        let col = (if c.status == "pass" then "var(--green)" else (if c.status == "fail" then "var(--red)" else "var(--amber)"))
+        let techBlock = (if showTechDetails then "<div class=\"ts-check-tech\">" + escHtml(c.detail or "") + "</div>" else "")
+        set rowsHtml to rowsHtml + "<div class=\"ts-check-row\"><div><div class=\"ts-check-title\"><span style=\"color:" + col + ";\">" + icon + "</span><span>" + escHtml(c.label) + "</span></div><div class=\"ts-check-plain\">" + escHtml(c.plain) + "</div>" + techBlock + "</div><button type=\"button\" class=\"ts-info-btn\" data-check-idx=\"" + String(idx) + "\">ⓘ Why?</button></div>"
+        set idx to idx + 1
+
+    let adviceHtml = (d.advice or []).map(a -> "<li>" + escHtml(a) + "</li>").join("")
+    let proofBlock = (if showTechDetails then "<div class=\"ts-check-tech\" style=\"margin-top:0.75rem;padding:0.65rem;border:1px solid var(--border);background:var(--bg-elev);\">Receipt: " + escHtml(d.receiptId) + " · SHA-256: " + escHtml(d.receiptHash) + " · Scanned: " + escHtml(d.scannedAt) + "</div>" else "")
+
+    let html = "<div class=\"ts-verdict-banner ts-verdict-banner--" + escHtml(d.verdict) + "\">"
+    set html to html + "<div class=\"ts-verdict-top\"><div><div class=\"ts-kicker\">LIVE VERDICT FOR " + escHtml(d.target.host) + "</div><div class=\"ts-verdict-pill ts-verdict-pill--" + escHtml(d.verdict) + "\">" + escHtml(d.verdict) + "</div></div><span class=\"ts-score-badge\">TRUST SCORE: " + escHtml(String(d.score)) + "/100</span></div>"
+    set html to html + "<p style=\"font-size:0.96rem;margin-bottom:0.75rem;\">" + escHtml(d.plainSummary) + "</p>"
+    set html to html + "<div class=\"ts-actions-row\">"
+    set html to html + "<button type=\"button\" id=\"ts-toggle-tech\" class=\"ts-btn-ghost\">" + (if showTechDetails then "Hide Technical Details" else "Show Technical Proof & Hashes") + "</button>"
+    set html to html + "<button type=\"button\" id=\"ts-copy-share\" class=\"ts-btn-ghost\">Copy Shareable Link</button>"
+    set html to html + "<a href=\"" + escHtml(d.verifyUrl) + "\" target=\"_blank\" rel=\"noopener\" class=\"ts-btn-ghost\">Verify on Trust Layer ↗</a>"
+    set html to html + "</div>" + proofBlock
+    set html to html + "<div class=\"ts-check-list\">" + rowsHtml + "</div>"
+    set html to html + "<div style=\"margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--border);\"><div class=\"ts-kicker\">PLAIN-ENGLISH TAKEAWAY</div><ul style=\"padding-left:1.15rem;color:var(--text-2);font-size:0.86rem;\">" + adviceHtml + "</ul></div>"
+    set html to html + "</div>"
+    set out.innerHTML to html
+
+    let techBtn = byId("ts-toggle-tech")
+    if techBtn:
+        techBtn.addEventListener("click", onToggleTech)
+    let shareBtn = byId("ts-copy-share")
+    if shareBtn:
+        shareBtn.addEventListener("click", onCopyShare)
+    let infoBtns = out.querySelectorAll(".ts-info-btn")
+    for each btn in Array.from(infoBtns):
+        btn.addEventListener("click", onInfoBtnClick)
+
+async to runUrlScan(targetUrl):
+    let inp = byId("ts-url-input")
+    let out = byId("ts-url-output")
+    let btn = byId("ts-url-submit")
+    let raw = String(targetUrl or (if inp then inp.value else "")).trim()
+    if raw == "":
+        return
+    if inp:
+        set inp.value to raw
+    if btn:
+        set btn.disabled to true
+        set btn.textContent to "Scanning..."
+    if out:
+        set out.innerHTML to "<div class=\"ts-card\"><div class=\"ts-kicker\">RUNNING LIVE CHECKS</div><p class=\"ts-muted\">Checking live SSL certificate, redirects, browser security headers, and DNS anti-spoofing records...</p></div>"
+    try:
+        let res = await fetch(API_BASE + "/scan-url", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: raw })
+        })
+        let data = await res.json()
+        renderUrlScanResult(data)
+    with err:
+        renderUrlScanResult({ ok: false, error: "Could not reach TrustShield engine. Please try again." })
+    if btn:
+        set btn.disabled to false
+        set btn.textContent to "Scan Link Free"
+
+async to runMessageCheck():
+    let inp = byId("ts-msg-input")
+    let out = byId("ts-msg-output")
+    let btn = byId("ts-msg-submit")
+    if not inp or not out:
+        return
+    let raw = inp.value.trim()
+    if raw == "":
+        return
+    if btn:
+        set btn.disabled to true
+        set btn.textContent to "Checking..."
+    set out.innerHTML to "<div class=\"ts-card\"><p class=\"ts-muted\">Analyzing scam tactics and scanning any embedded links...</p></div>"
+    try:
+        let res = await fetch(API_BASE + "/check-message", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: raw })
+        })
+        let d = await res.json()
+        if not d or not d.ok:
+            set out.innerHTML to "<div class=\"ts-card\" style=\"color:var(--red);\">✕ " + escHtml((d and d.error) or "Check failed") + "</div>"
+        else:
+            let flagHtml = ""
+            if (d.flags or []).length == 0:
+                set flagHtml to "<div class=\"ts-check-row\"><div><div class=\"ts-check-title\" style=\"color:var(--green);\">✓ No Classic Scam Lures Detected</div><div class=\"ts-check-plain\">No common urgency, password-grab, gift-card, or fake-agency patterns matched.</div></div></div>"
+            else:
+                for each f in d.flags:
+                    set flagHtml to flagHtml + "<div class=\"ts-check-row\"><div><div class=\"ts-check-title\" style=\"color:var(--red);\">⚠ " + escHtml(f.label) + "</div><div class=\"ts-check-plain\">Matched phrase: <strong>\"" + escHtml(f.matched) + "\"</strong> — " + escHtml(f.plain) + "</div></div></div>"
+            let linkHtml = ""
+            for each ls in (d.linkScans or []):
+                let lc = (if ls.verdict == "SAFE" then "var(--green)" else (if ls.verdict == "DANGER" then "var(--red)" else "var(--amber)"))
+                set linkHtml to linkHtml + "<div class=\"ts-check-row\"><div><div class=\"ts-check-title\" style=\"color:" + lc + ";\">🔗 Embedded Link: " + escHtml(ls.host) + " → " + escHtml(ls.verdict) + " (" + escHtml(String(ls.score)) + "/100)</div><div class=\"ts-check-plain\">" + escHtml(ls.plainSummary) + "</div></div></div>"
+
+            set out.innerHTML to "<div class=\"ts-verdict-banner ts-verdict-banner--" + escHtml(d.verdict) + "\"><div class=\"ts-verdict-top\"><div><div class=\"ts-kicker\">MESSAGE GUARD VERDICT</div><div class=\"ts-verdict-pill ts-verdict-pill--" + escHtml(d.verdict) + "\">" + escHtml(d.verdict) + "</div></div><span class=\"ts-score-badge\">TRUST SCORE: " + escHtml(String(d.score)) + "/100</span></div><p style=\"margin-bottom:0.85rem;\">" + escHtml(d.plainSummary) + "</p><div class=\"ts-check-list\">" + flagHtml + linkHtml + "</div></div>"
+    with err:
+        set out.innerHTML to "<div class=\"ts-card\" style=\"color:var(--red);\">✕ Network error contacting TrustShield engine.</div>"
+    if btn:
+        set btn.disabled to false
+        set btn.textContent to "Check Message for Scams"
+
+to updateBadgeGenerator():
+    let inp = byId("ts-badge-domain")
+    let img = byId("ts-badge-img")
+    let code = byId("ts-badge-code")
+    if not inp or not img or not code:
+        return
+    let dom = inp.value.trim().replace(new RegExp("^https?://", "i"), "").replace(new RegExp("/.*$"), "") or "observatory.tlid.io"
+    let svgUrl = API_BASE + "/badge.svg?domain=" + encodeURIComponent(dom)
+    let reportUrl = "https://trustshield.tech/?url=" + encodeURIComponent("https://" + dom)
+    set img.src to svgUrl
+    set code.textContent to "<a href=\"" + reportUrl + "\" target=\"_blank\" rel=\"noopener\"><img src=\"" + svgUrl + "\" alt=\"Verified by TrustShield\" /></a>"
+
+to onEcoDotClick(evt):
+    let track = byId("ts-eco-track")
+    let di = Number(evt.currentTarget.getAttribute("data-dot"))
+    if track:
+        track.scrollTo({ left: di * 264, behavior: "smooth" })
+
+to onEcoTrackScroll():
+    let track = byId("ts-eco-track")
+    let dotsWrap = byId("ts-eco-dots")
+    if not track or not dotsWrap:
+        return
+    let active = Math.round(track.scrollLeft / 264)
+    let dots = Array.from(dotsWrap.querySelectorAll(".ts-carousel-dot"))
+    let di = 0
+    for each dot in dots:
+        dot.classList.toggle("active", di == Math.min(dots.length - 1, active))
+        set di to di + 1
+
+async to loadEcosystemCarousel():
+    let track = byId("ts-eco-track")
+    let dotsWrap = byId("ts-eco-dots")
+    let summary = byId("ts-eco-summary")
+    if not track:
+        return
+    try:
+        let res = await fetch(API_BASE + "/ecosystem-health")
+        let d = await res.json()
+        if not d or not d.ok or not Array.isArray(d.nodes):
+            return
+        if summary:
+            set summary.textContent to "● " + String(d.online) + "/" + String(d.total) + " LIVE ECOSYSTEM NODES VERIFIED"
+        let html = ""
+        for each n in d.nodes:
+            let col = (if n.online then "var(--green)" else "var(--red)")
+            let stat = (if n.online then ("ONLINE · " + String(n.latencyMs) + "ms") else "CHECKING")
+            set html to html + "<a class=\"ts-eco-card\" href=\"" + escHtml(n.url) + "\" target=\"_blank\" rel=\"noopener\"><div class=\"ts-eco-card-top\"><span>" + escHtml(n.category) + "</span><span style=\"color:" + col + ";font-weight:700;\">● " + stat + "</span></div><div class=\"ts-eco-card-name\">" + escHtml(n.name) + "</div><div class=\"ts-muted-sm\">" + escHtml(n.url.replace("https://", "")) + " ↗</div></a>"
+        set track.innerHTML to html
+        if dotsWrap:
+            let dotCount = Math.min(d.nodes.length, 8)
+            let dHtml = ""
+            let i = 0
+            while i < dotCount:
+                set dHtml to dHtml + "<button type=\"button\" class=\"ts-carousel-dot" + (if i == 0 then " active" else "") + "\" data-dot=\"" + String(i) + "\" aria-label=\"Slide " + String(i + 1) + "\"></button>"
+                set i to i + 1
+            set dotsWrap.innerHTML to dHtml
+            for each dot in Array.from(dotsWrap.querySelectorAll(".ts-carousel-dot")):
+                dot.addEventListener("click", onEcoDotClick)
+        track.addEventListener("scroll", onEcoTrackScroll)
+    with err:
+        if summary:
+            set summary.textContent to "Ecosystem links ready"
+
+to onFormSubmit(evt):
+    evt.preventDefault()
+    runUrlScan(null)
+
+to onTabClick(evt):
+    switchTab(evt.currentTarget.getAttribute("data-tab"))
+
+to onSampleUrlClick(evt):
+    runUrlScan(evt.currentTarget.getAttribute("data-sample-url"))
+
+to onClearMsg():
+    let inp = byId("ts-msg-input")
+    let out = byId("ts-msg-output")
+    if inp:
+        set inp.value to ""
+    if out:
+        set out.innerHTML to ""
+
+to onSampleScam():
+    let inp = byId("ts-msg-input")
+    if inp:
+        set inp.value to "FINAL NOTICE: USPS was unable to deliver your package due to an incomplete address. Verify your account immediately within 24 hours and confirm your 6-digit code at http://usps-redeliver-alert.xyz/verify-account"
+    runMessageCheck()
+
+to onCopyBadge():
+    let bCopy = byId("ts-badge-copy")
+    if navigator.clipboard:
+        navigator.clipboard.writeText(byId("ts-badge-code").textContent)
+    if bCopy:
+        set bCopy.textContent to "✓ Embed Code Copied"
+
+to onEcoPrev():
+    let track = byId("ts-eco-track")
+    if track:
+        track.scrollBy({ left: -264, behavior: "smooth" })
+
+to onEcoNext():
+    let track = byId("ts-eco-track")
+    if track:
+        track.scrollBy({ left: 264, behavior: "smooth" })
+
+to onOverlayClick(evt):
+    if evt.target == byId("ts-info-overlay"):
+        closeInfoModal()
+
+to boot():
+    for each t in Array.from(document.querySelectorAll(".ts-tab")):
+        t.addEventListener("click", onTabClick)
+
+    let form = byId("ts-url-form")
+    if form:
+        form.addEventListener("submit", onFormSubmit)
+
+    for each ch in Array.from(document.querySelectorAll("[data-sample-url]")):
+        ch.addEventListener("click", onSampleUrlClick)
+
+    let msgBtn = byId("ts-msg-submit")
+    if msgBtn:
+        msgBtn.addEventListener("click", runMessageCheck)
+    let clearBtn = byId("ts-msg-clear")
+    if clearBtn:
+        clearBtn.addEventListener("click", onClearMsg)
+    let sampleScam = byId("ts-sample-scam")
+    if sampleScam:
+        sampleScam.addEventListener("click", onSampleScam)
+
+    let bUpd = byId("ts-badge-update")
+    if bUpd:
+        bUpd.addEventListener("click", updateBadgeGenerator)
+    let bCopy = byId("ts-badge-copy")
+    if bCopy:
+        bCopy.addEventListener("click", onCopyBadge)
+    updateBadgeGenerator()
+
+    let prevBtn = byId("ts-eco-prev")
+    let nextBtn = byId("ts-eco-next")
+    if prevBtn:
+        prevBtn.addEventListener("click", onEcoPrev)
+    if nextBtn:
+        nextBtn.addEventListener("click", onEcoNext)
+
+    let mClose = byId("ts-modal-close")
+    let mOk = byId("ts-modal-ok")
+    let mOv = byId("ts-info-overlay")
+    if mClose:
+        mClose.addEventListener("click", closeInfoModal)
+    if mOk:
+        mOk.addEventListener("click", closeInfoModal)
+    if mOv:
+        mOv.addEventListener("click", onOverlayClick)
+
+    loadEcosystemCarousel()
+
+    let qs = new URLSearchParams(window.location.search)
+    let preUrl = qs.get("url")
+    if preUrl:
+        switchTab("url")
+        runUrlScan(preUrl)
+
+document.addEventListener("DOMContentLoaded", boot)

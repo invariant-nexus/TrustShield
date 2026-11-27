@@ -1,0 +1,29 @@
+name: CI — TrustShield Storefront Verify
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify Pure-Lume TrustShield Storefront & Zero Simulated Scores
+        run: |
+          test -f Dockerfile
+          test -f web/index.html
+          test -f web/style.css
+          test -f web/dist/trustshield.js
+          test -f web/src/lume/trustshield-app.lume
+          node --check web/dist/trustshield.js
+          node -e "const s=require('fs').readFileSync('web/dist/trustshield.js','utf8'); if(/Math\.random/.test(s)){console.error('Simulated score detected'); process.exit(1);} console.log('TrustShield storefront verified clean');"
