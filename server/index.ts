@@ -230,6 +230,8 @@ const ALLOWED_ORIGINS = [
   "https://www.chronochat.io",
   "https://trustshield.tech",
   "https://www.trustshield.tech",
+  "https://invariantnexus.com",
+  "https://www.invariantnexus.com",
   "https://trust-layer-1pji.onrender.com",
 ];
 
