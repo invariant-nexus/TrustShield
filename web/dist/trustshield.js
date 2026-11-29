@@ -207,7 +207,7 @@ function updateBadgeGenerator() {
   if (((!inp || !img) || !code)) {
     return;
   }
-  let dom = (inp.value.trim().replace(new RegExp("^https?://", "i"), "").replace(new RegExp("/.*$"), "") || "observatory.tlid.io");
+  let dom = (inp.value.trim().replace(new RegExp("^https?://", "i"), "").replace(new RegExp("/.*$"), "") || "truthobservatory.com");
   let svgUrl = ((API_BASE + "/badge.svg?domain=") + encodeURIComponent(dom));
   let reportUrl = ("https://trustshield.tech/?url=" + encodeURIComponent(("https://" + dom)));
   img.src = svgUrl;
