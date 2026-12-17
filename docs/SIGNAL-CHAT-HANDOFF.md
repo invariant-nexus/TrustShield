@@ -556,7 +556,7 @@ Bots receive messages via webhook and can respond with:
 - **Connects to:** `wss://dwtl.io/ws/chat` via WebSocket
 - **Auth:** Trust Layer SSO (login/register at `/api/chat/auth/*`)
 - **Dedicated channel:** `trustgen-support`
-- **Repo:** github.com/cryptocreeper94-sudo/trustgen
+- **Repo:** github.com/invariant-nexus/trustgen
 
 ---
 

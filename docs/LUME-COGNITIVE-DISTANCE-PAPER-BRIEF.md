@@ -426,7 +426,7 @@ Lume is the first programming language with built-in, compiler-level security sc
 AI agents (Copilot, ChatGPT, etc.) increased the number of translation layers between developer intent and compiled output from 2 to 3. Lume reduces it to 1. The compiler IS the understanding layer — no middleman required.
 
 13. REPOSITORY AND DEPLOYMENT
-Source: github.com/cryptocreeper94-sudo/lume
+Source: github.com/invariant-nexus/lume
 Language: JavaScript (Node.js)
 Backend: Express.js + PostgreSQL on Render
 Frontend: React (Vite) on Vercel

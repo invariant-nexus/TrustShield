@@ -383,7 +383,7 @@ Lume's differentiation: voice-to-code is a compiler feature, not an IDE plugin. 
 12. REPOSITORY AND DEPLOYMENT
 ================================================================================
 
-Source: github.com/cryptocreeper94-sudo/lume
+Source: github.com/invariant-nexus/lume
 Language: JavaScript (Node.js)
 Backend: Express.js + PostgreSQL on Render
 Frontend: React (Vite) on Vercel

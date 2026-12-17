@@ -6,7 +6,7 @@ services:
     region: ohio
     plan: starter
     branch: main
-    repo: https://github.com/cryptocreeper94-sudo/trust-layer
+    repo: https://github.com/invariant-nexus/trust-layer
     buildCommand: bash scripts/render-build.sh
     startCommand: bash scripts/render-start.sh
     healthCheckPath: /
