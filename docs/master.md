@@ -440,7 +440,7 @@ Configure webhooks to receive real-time notifications.
 
 - **Developer Portal**: /developer-portal
 - **Documentation**: /docs
-- **Email**: cryptocreeper94@gmail.com
+- **Email**: team@dwsc.com
 - **Discord**: Coming soon
 - **Twitter/X**: @DarkWaveChain
 

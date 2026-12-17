@@ -156,5 +156,5 @@ We're building the pipes, the water company, AND the appliances that use the wat
 
 ---
 
-*Contact: cryptocreeper94@gmail.com*
+*Contact: team@dwsc.com*
 *Website: dwsc.io | yourlegacy.io | darkwavestudios.io | darkwavegames.io | chronochat.io*

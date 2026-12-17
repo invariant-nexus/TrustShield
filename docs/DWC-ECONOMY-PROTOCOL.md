@@ -233,7 +233,7 @@ This document represents the FINAL tokenomics for DarkWave Smart Chain.
 - Launch Date: April 11, 2026 (LOCKED)
 - Presale Month 1 Price: $0.001 (LOCKED)
 
-Contact: cryptocreeper94@gmail.com
+Contact: team@dwsc.com
 
 ---
 END OF PROTOCOL DOCUMENT

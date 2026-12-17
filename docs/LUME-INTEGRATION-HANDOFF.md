@@ -163,6 +163,6 @@ Lume's UI should follow the ecosystem-wide design system when integrating with T
 
 ## CONTACT
 
-- **Ecosystem owner:** Jason (cryptocreeper94@gmail.com)
+- **Ecosystem owner:** Jason (team@dwsc.com)
 - **Trust Layer DB user_id:** 49057269
 - **Launch date:** August 23, 2026

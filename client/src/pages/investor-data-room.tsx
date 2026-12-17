@@ -133,7 +133,7 @@ TRUSTHOME — REAL ESTATE DEEP DIVE
 
 CONTACT
 -------
-Email: cryptocreeper94@gmail.com
+Email: team@dwsc.com
 Website: https://dwtl.io
 
 ================================================================================
@@ -607,7 +607,7 @@ export default function InvestorDataRoom() {
                               ? "bg-gradient-to-r from-cyan-500 to-sky-600 hover:from-cyan-400 hover:to-sky-500 text-white shadow-[0_0_20px_rgba(6,182,212,0.3)]"
                               : "bg-white/5 border border-white/10 text-white hover:bg-white/10"
                           }`}
-                          onClick={() => window.location.href = "mailto:cryptocreeper94@gmail.com?subject=Trust%20Layer%20Investment%20-%20" + encodeURIComponent(tier.name) + "%20Tier"}
+                          onClick={() => window.location.href = "mailto:team@dwsc.com?subject=Trust%20Layer%20Investment%20-%20" + encodeURIComponent(tier.name) + "%20Tier"}
                           data-testid={`button-invest-${tier.name.toLowerCase().replace(/\s+/g, "-")}`}
                         >
                           <Mail className="w-4 h-4 mr-2" />
@@ -742,11 +742,11 @@ export default function InvestorDataRoom() {
                   <div className="text-center sm:text-left">
                     <div className="text-xs text-white/40 uppercase tracking-wider mb-1">Direct Contact</div>
                     <a
-                      href="mailto:cryptocreeper94@gmail.com"
+                      href="mailto:team@dwsc.com"
                       className="text-lg sm:text-xl font-bold text-cyan-400 hover:text-cyan-300 transition-colors min-h-[44px] inline-flex items-center"
                       data-testid="link-contact-email"
                     >
-                      cryptocreeper94@gmail.com
+                      team@dwsc.com
                     </a>
                   </div>
                 </div>

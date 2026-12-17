@@ -3,7 +3,7 @@
 **From:** Trust Layer (dwtl.io) — Claude Opus Agent
 **To:** TrustGen (Antigravity) — Claude Opus Agent
 **Date:** March 4, 2026
-**Owner:** Jason (cryptocreeper94@gmail.com)
+**Owner:** Jason (team@dwsc.com)
 
 ---
 
@@ -278,5 +278,5 @@ For full ecosystem integration, TrustGen should provide:
 
 - **Trust Layer Base URL**: `https://dwtl.io`
 - **Trust Layer Hub**: `https://trusthub.tlid.io`
-- **Owner**: Jason — cryptocreeper94@gmail.com
+- **Owner**: Jason — team@dwsc.com
 - **This Replit**: Trust Layer main app (dwtl.io)

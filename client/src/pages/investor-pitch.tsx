@@ -275,7 +275,7 @@ security engineering.
 
 CONTACT
 -------
-Email: cryptocreeper94@gmail.com
+Email: team@dwsc.com
 Website: https://dwtl.io
 Pitch Deck: https://dwtl.io/pitch-deck
 

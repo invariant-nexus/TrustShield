@@ -3,7 +3,7 @@
 ## Identity & Ownership
 - **Ecosystem Name**: Trust Layer
 - **Parent Company**: DarkWave Studios (legal entity only — never user-facing)
-- **Founder**: Jason (cryptocreeper94@gmail.com)
+- **Founder**: Jason (team@dwsc.com)
 - **Support Email**: team@dwsc.io
 - **Launch Date**: August 23, 2026
 

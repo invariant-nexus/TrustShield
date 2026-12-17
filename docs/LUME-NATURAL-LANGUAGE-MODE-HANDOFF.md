@@ -626,7 +626,7 @@ Trust Layer will handle the Academy content updates. The Lume agent just needs t
 
 ## CONTACT
 
-- **Ecosystem owner:** Jason (cryptocreeper94@gmail.com)
+- **Ecosystem owner:** Jason (team@dwsc.com)
 - **Trust Layer DB user_id:** 49057269
 - **Launch date:** August 23, 2026
 - **Lume Academy:** /academy on dwtl.io
