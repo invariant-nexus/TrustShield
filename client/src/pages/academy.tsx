@@ -345,7 +345,7 @@ const knowledgeHighlights = [
   {
     icon: Rocket,
     title: "Self-Sustaining Systems",
-    description: "Software that monitors, heals, optimizes, and evolves itself. The human becomes the architect, not the mechanic.",
+    description: "Software that monitors, heals, optimizes, and evolves itself. People become architects, not mechanics.",
     detail: "monitor → heal → optimize → evolve — four layers, each building on the one below it.",
   },
 ];
@@ -355,7 +355,7 @@ const runtimeLayers = [
     layer: 4,
     title: "Self-Evolving",
     keyword: "evolve",
-    description: "Anticipates problems before they happen. Watches dependency updates, benchmarks AI models, detects API schema changes, and adapts — only asking a human when it faces a decision it genuinely cannot make alone.",
+    description: "Anticipates problems before they happen. Watches dependency updates, benchmarks AI models, detects API schema changes, and adapts — only asking a person when it faces a decision it genuinely cannot make alone.",
     capabilities: ["Predictive scaling & cache pre-warming", "Dependency monitoring & auto-patching", "AI model benchmarking & switching", "Schema adaptation for API changes", "Cost optimization recommendations", "Pattern learning from usage data"],
     codeExample: "evolve:\n    daemon: true\n    check_interval: 1 hour\n    capabilities:\n        model_benchmarking: true\n        dependency_updates: true\n        cost_optimization: true",
   },
@@ -778,7 +778,7 @@ export default function AcademyPage() {
             </h2>
             <p className="text-white/50 max-w-2xl mx-auto">
               Lume's self-sustaining runtime has four layers, each building on the one below it.
-              A Lume program can monitor itself, heal itself, optimize itself, and evolve — only calling a human when it faces a decision it genuinely cannot make on its own.
+              A Lume program can monitor itself, heal itself, optimize itself, and evolve — only calling a person when it faces a decision it genuinely cannot make on its own.
             </p>
           </motion.div>
 
