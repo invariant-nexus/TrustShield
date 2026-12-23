@@ -1,25 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TrustShield — Free Link Safety, Scam Check &amp; Website Trust Add-On</title>
-  <meta name="description" content="Free deterministic website safety scanner, scam text checker, 1-click browser bookmarklet, and embeddable TrustShield badge — powered by LumeCortex &amp; Trust Layer." />
+  <meta name="description"
+    content="Free deterministic website safety scanner, scam text checker, 1-click browser bookmarklet, and embeddable TrustShield badge — powered by LumeCortex &amp; Trust Layer." />
   <meta name="theme-color" content="#050505" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css?v=20261127" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=20261223" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
+
 <body>
   <header class="ts-header">
     <div class="ts-header-left">
       <a href="https://invariantnexus.com" class="ts-back-btn" title="Back to Invariant Ecosystem">← Invariant</a>
-      <a href="https://lume-cortex.com" class="ts-back-btn ts-back-btn--ghost" title="Open LumeCortex Meta-OS">LumeCortex ↗</a>
+      <a href="https://lume-cortex.com" class="ts-back-btn ts-back-btn--ghost"
+        title="Open LumeCortex Meta-OS">LumeCortex ↗</a>
     </div>
     <div class="ts-brand">
       <span class="ts-brand-icon" aria-hidden="true">⛊</span>
@@ -38,13 +44,18 @@
       <div class="ts-kicker">DETERMINISTIC LINK &amp; SCAM PROTECTION · ZERO AI GUESSWORK</div>
       <h1 class="ts-title">Check any link or sketchy text before you click.</h1>
       <p class="ts-lead">
-        TrustShield runs live SSL, redirect, browser-defense, DNS anti-spoofing, and phishing-pattern checks in plain English — built into <strong>LumeCortex</strong> and free for everyone as our welcome to the Invariant ecosystem.
+        TrustShield runs live SSL, redirect, browser-defense, DNS anti-spoofing, and phishing-pattern checks in plain
+        English — built into <strong>LumeCortex</strong> and free for everyone as our welcome to the Invariant
+        ecosystem.
       </p>
 
       <div class="ts-tabs" role="tablist" aria-label="TrustShield tools">
-        <button type="button" class="ts-tab active" data-tab="url" role="tab" aria-selected="true">🔍 Website &amp; Link Check</button>
-        <button type="button" class="ts-tab" data-tab="msg" role="tab" aria-selected="false">✉ Scam Text / Email Check</button>
-        <button type="button" class="ts-tab" data-tab="addons" role="tab" aria-selected="false">🧩 Free Add-Ons &amp; Badge</button>
+        <button type="button" class="ts-tab active" data-tab="url" role="tab" aria-selected="true">🔍 Website &amp; Link
+          Check</button>
+        <button type="button" class="ts-tab" data-tab="msg" role="tab" aria-selected="false">✉ Scam Text / Email
+          Check</button>
+        <button type="button" class="ts-tab" data-tab="addons" role="tab" aria-selected="false">🧩 Free Add-Ons &amp;
+          Badge</button>
       </div>
     </section>
 
@@ -52,19 +63,16 @@
     <section class="ts-panel active" id="panel-url" aria-label="Website and Link Safety Scanner">
       <form id="ts-url-form" class="ts-search-row">
         <label for="ts-url-input" class="sr-only">Website or link to check</label>
-        <input
-          id="ts-url-input"
-          type="text"
-          class="ts-input"
+        <input id="ts-url-input" type="text" class="ts-input"
           placeholder="Paste any website or link (e.g. truthobservatory.com or a link from a text)"
-          autocomplete="off"
-        />
+          autocomplete="off" />
         <button type="submit" id="ts-url-submit" class="ts-btn ts-btn--brass">Scan Link Free</button>
       </form>
 
       <div class="ts-quick-row">
         <span class="ts-quick-label">Try live:</span>
-        <button type="button" class="ts-chip" data-sample-url="https://truthobservatory.com">truthobservatory.com</button>
+        <button type="button" class="ts-chip"
+          data-sample-url="https://truthobservatory.com">truthobservatory.com</button>
         <button type="button" class="ts-chip" data-sample-url="https://axiom42news.com">axiom42news.com</button>
         <button type="button" class="ts-chip" data-sample-url="https://lume-cortex.com">lume-cortex.com</button>
         <button type="button" class="ts-chip" data-sample-url="https://verdaraultra.com">verdaraultra.com</button>
@@ -81,13 +89,11 @@
           <button type="button" id="ts-sample-scam" class="ts-btn-ghost">Load Realistic Scam Example</button>
         </div>
         <p class="ts-muted">
-          We check for urgency pressure, OTP/password grabs, wallet-drainer phrases, fake delivery/bank notices, and automatically scan any links inside the message.
+          We check for urgency pressure, OTP/password grabs, wallet-drainer phrases, fake delivery/bank notices, and
+          automatically scan any links inside the message.
         </p>
-        <textarea
-          id="ts-msg-input"
-          class="ts-textarea"
-          placeholder="Paste the message here (we never store or sell your pasted text)..."
-        ></textarea>
+        <textarea id="ts-msg-input" class="ts-textarea"
+          placeholder="Paste the message here (we never store or sell your pasted text)..."></textarea>
         <div class="ts-actions-row">
           <button type="button" id="ts-msg-submit" class="ts-btn ts-btn--brass">Check Message for Scams</button>
           <button type="button" id="ts-msg-clear" class="ts-btn-ghost">Clear</button>
@@ -103,19 +109,19 @@
           <div class="ts-kicker">BROWSER ADD-ON · ZERO INSTALL</div>
           <h2 class="ts-card-h2">1-Click "Scan This Page" Bookmarklet</h2>
           <p class="ts-muted">
-            Drag the brass button below straight onto your browser's bookmarks bar (Chrome, Edge, Safari, or Firefox). Whenever you land on an unfamiliar site, click it to run a live TrustShield check on that exact page.
+            Drag the brass button below straight onto your browser's bookmarks bar (Chrome, Edge, Safari, or Firefox).
+            Whenever you land on an unfamiliar site, click it to run a live TrustShield check on that exact page.
           </p>
           <div class="ts-bookmarklet-wrap">
-            <a
-              id="ts-bookmarklet-link"
-              class="ts-btn ts-btn--brass"
+            <a id="ts-bookmarklet-link" class="ts-btn ts-btn--brass"
               href="javascript:(function(){window.open('https://trustshield.tech/?url='+encodeURIComponent(location.href),'_blank','noopener');})();"
-              title="Drag this button to your browser bookmarks bar"
-            >⛊ Scan with TrustShield</a>
+              title="Drag this button to your browser bookmarks bar">⛊ Scan with TrustShield</a>
             <span class="ts-muted-sm">← Drag me to your Bookmarks Bar</span>
           </div>
           <div class="ts-steps-mini">
-            <div><strong>1.</strong> Show your Bookmarks Bar (<code>Ctrl+Shift+B</code> on Windows, <code>Cmd+Shift+B</code> on Mac).</div>
+            <div><strong>1.</strong> Show your Bookmarks Bar (<code>Ctrl+Shift+B</code> on Windows,
+              <code>Cmd+Shift+B</code> on Mac).
+            </div>
             <div><strong>2.</strong> Drag the <strong>Scan with TrustShield</strong> button onto the bar.</div>
             <div><strong>3.</strong> Click it anytime you want a second opinion on a webpage.</div>
           </div>
@@ -125,18 +131,22 @@
           <div class="ts-kicker">FOR SITE OWNERS · FREE FOREVER</div>
           <h2 class="ts-card-h2">Embed a Live TrustShield Badge</h2>
           <p class="ts-muted">
-            Show visitors your website's live SSL, header, and TrustShield score with one line of HTML. Clicking the badge opens your live verified report.
+            Show visitors your website's live SSL, header, and TrustShield score with one line of HTML. Clicking the
+            badge opens your live verified report.
           </p>
           <div class="ts-search-row" style="margin-bottom:0.75rem;">
-            <input id="ts-badge-domain" type="text" class="ts-input" value="truthobservatory.com" placeholder="yourdomain.com" />
+            <input id="ts-badge-domain" type="text" class="ts-input" value="truthobservatory.com"
+              placeholder="yourdomain.com" />
             <button type="button" id="ts-badge-update" class="ts-btn">Preview Badge</button>
           </div>
           <div class="ts-badge-preview">
             <span class="ts-muted-sm">Live Preview:</span>
-            <img id="ts-badge-img" src="https://lume-cortex.com/v1/trustshield/badge.svg?domain=truthobservatory.com" alt="TrustShield Live Badge" />
+            <img id="ts-badge-img" src="https://lume-cortex.com/v1/trustshield/badge.svg?domain=truthobservatory.com"
+              alt="TrustShield Live Badge" />
           </div>
           <pre id="ts-badge-code" class="ts-code"></pre>
-          <button type="button" id="ts-badge-copy" class="ts-btn ts-btn--brass" style="margin-top:0.65rem;">Copy 1-Line Embed Code</button>
+          <button type="button" id="ts-badge-copy" class="ts-btn ts-btn--brass" style="margin-top:0.65rem;">Copy 1-Line
+            Embed Code</button>
         </div>
       </div>
     </section>
@@ -165,7 +175,8 @@
       <strong>TrustShield</strong> · Security layer of <a href="https://lume-cortex.com">LumeCortex</a> &amp; <a href="https://invariantnexus.com">Invariant Nexus</a> · <a href="https://bsky.app/profile/invariantnexus.com" target="_blank" rel="noopener me">Bluesky</a> · © 2026 DarkWave Studios LLC
     </div>
     <div class="ts-footer-note">
-      Deterministic real-time TLS, HTTP security header, DNS SPF/DMARC, and phishing checks. Informational security guidance — never stores pasted private credentials.
+      Deterministic real-time TLS, HTTP security header, DNS SPF/DMARC, and phishing checks. Informational security
+      guidance — never stores pasted private credentials.
     </div>
   </footer>
 
@@ -186,4 +197,5 @@
 
   <script src="/dist/trustshield.js?v=20261127" defer></script>
 </body>
+
 </html>
