@@ -255,8 +255,8 @@ export async function registerRoutes(
     res.json(loadDiagnostics.slice(-50));
   });
 
-  registerChatRoutes(app);
-  registerImageRoutes(app);
+  registerChatRoutes(app, isAuthenticated);
+  registerImageRoutes(app, isAuthenticated);
   registerObjectStorageRoutes(app);
 
   const { registerStudioIntegrations } = await import("./studio-integrations");
@@ -15815,9 +15815,10 @@ Project files:\n${fileContext}`;
       }
 
       const { text } = req.body;
-      if (!text || typeof text !== "string") {
+      if (!text || typeof text !== "string" || !text.trim()) {
         return res.status(400).json({ error: "Text is required" });
       }
+      const safeText = text.trim().slice(0, 1500);
 
       const OpenAI = (await import("openai")).default;
       const openai = new OpenAI({
@@ -15828,7 +15829,7 @@ Project files:\n${fileContext}`;
       const mp3 = await openai.audio.speech.create({
         model: "tts-1",
         voice: "nova",
-        input: text,
+        input: safeText,
         speed: 1.0,
       });
 
@@ -18534,18 +18535,24 @@ Keep responses concise (2-3 sentences max), friendly, and helpful. If asked abou
     }
   });
 
-  // Text-to-Speech for book reader (public - no auth required)
+  // Text-to-Speech for book reader (authenticated + rate-limited)
   // Priority: ElevenLabs (Rachel) → OpenAI (Nova) → client browser fallback
-  app.post("/api/voice/tts", async (req: any, res) => {
+  app.post("/api/voice/tts", isAuthenticated, async (req: any, res) => {
     try {
+      const rateKey = `voice-tts:${req.user?.id || req.ip || "anon"}`;
+      const rateCheck = checkAssistantRateLimit(rateKey);
+      if (!rateCheck.allowed) {
+        return res.status(429).json({ error: "TTS rate limit exceeded. Please wait." });
+      }
+
       const { text, voice } = req.body;
 
-      if (!text || text.length === 0) {
+      if (!text || typeof text !== "string" || text.length === 0) {
         return res.status(400).json({ error: "Text is required" });
       }
 
-      if (text.length > 5000) {
-        return res.status(400).json({ error: "Text too long. Maximum 5000 characters per request." });
+      if (text.length > 2500) {
+        return res.status(400).json({ error: "Text too long. Maximum 2500 characters per request." });
       }
 
       const elevenLabsKey = process.env.ELEVEN_LABS_API_KEY;
@@ -24069,15 +24076,22 @@ Keep responses concise (2-3 sentences max), friendly, and helpful. If asked abou
     }
   });
 
-  app.post("/api/ebook/writing-assistant", async (req, res) => {
+  app.post("/api/ebook/writing-assistant", isAuthenticated, async (req: any, res) => {
     try {
-      const { sessionId, message, userId } = req.body;
-      if (!sessionId || !message || !userId) {
-        return res.status(400).json({ error: "sessionId, message, and userId required" });
+      const authedUserId = String(req.user?.id || "");
+      const rateCheck = checkAssistantRateLimit(`ebook:${authedUserId || req.ip}`);
+      if (!rateCheck.allowed) {
+        return res.status(429).json({ error: "Writing assistant rate limit exceeded. Please wait." });
       }
 
+      const { sessionId, message: rawMessage } = req.body;
+      if (!sessionId || !rawMessage || typeof rawMessage !== "string" || !authedUserId) {
+        return res.status(400).json({ error: "sessionId and message required" });
+      }
+      const message = rawMessage.trim().slice(0, 4000);
+
       const session = await storage.getAiWritingSession(sessionId);
-      if (!session || session.userId !== userId) {
+      if (!session || String(session.userId) !== authedUserId) {
         return res.status(404).json({ error: "Session not found" });
       }
 

@@ -1,4 +1,4 @@
-import type { Express, Request, Response } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import OpenAI from "openai";
 import { chatStorage } from "./storage";
 
@@ -7,9 +7,16 @@ const openai = new OpenAI({
   baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
 });
 
-export function registerChatRoutes(app: Express): void {
-  // Get all conversations
-  app.get("/api/conversations", async (req: Request, res: Response) => {
+const chatRateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+export function registerChatRoutes(
+  app: Express,
+  authMiddleware?: (req: Request, res: Response, next: NextFunction) => any,
+): void {
+  const guard = authMiddleware || ((_req: Request, res: Response) => res.status(401).json({ error: "Authentication required" }));
+
+  // Get all conversations (authenticated only)
+  app.get("/api/conversations", guard, async (req: Request, res: Response) => {
     try {
       const conversations = await chatStorage.getAllConversations();
       res.json(conversations);
@@ -20,7 +27,7 @@ export function registerChatRoutes(app: Express): void {
   });
 
   // Get single conversation with messages
-  app.get("/api/conversations/:id", async (req: Request, res: Response) => {
+  app.get("/api/conversations/:id", guard, async (req: Request, res: Response) => {
     try {
       const id = parseInt(req.params.id);
       const conversation = await chatStorage.getConversation(id);
@@ -36,7 +43,7 @@ export function registerChatRoutes(app: Express): void {
   });
 
   // Create new conversation
-  app.post("/api/conversations", async (req: Request, res: Response) => {
+  app.post("/api/conversations", guard, async (req: Request, res: Response) => {
     try {
       const { title } = req.body;
       const conversation = await chatStorage.createConversation(title || "New Chat");
@@ -48,7 +55,7 @@ export function registerChatRoutes(app: Express): void {
   });
 
   // Delete conversation
-  app.delete("/api/conversations/:id", async (req: Request, res: Response) => {
+  app.delete("/api/conversations/:id", guard, async (req: Request, res: Response) => {
     try {
       const id = parseInt(req.params.id);
       await chatStorage.deleteConversation(id);
@@ -60,10 +67,22 @@ export function registerChatRoutes(app: Express): void {
   });
 
   // Send message and get AI response (streaming)
-  app.post("/api/conversations/:id/messages", async (req: Request, res: Response) => {
+  app.post("/api/conversations/:id/messages", guard, async (req: any, res: Response) => {
     try {
+      const rateKey = String(req.user?.id || req.ip || "anon");
+      const now = Date.now();
+      const rec = chatRateBuckets.get(rateKey);
+      if (rec && rec.resetAt > now && rec.count >= 25) {
+        return res.status(429).json({ error: "Chat rate limit exceeded. Please wait." });
+      }
+      chatRateBuckets.set(rateKey, rec && rec.resetAt > now ? { count: rec.count + 1, resetAt: rec.resetAt } : { count: 1, resetAt: now + 15 * 60 * 1000 });
+
       const conversationId = parseInt(req.params.id);
-      const { content } = req.body;
+      const rawContent = req.body?.content;
+      if (!rawContent || typeof rawContent !== "string" || !rawContent.trim()) {
+        return res.status(400).json({ error: "Message content is required" });
+      }
+      const content = rawContent.trim().slice(0, 4000);
 
       // Save user message
       await chatStorage.createMessage(conversationId, "user", content);
